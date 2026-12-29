@@ -181,7 +181,7 @@ export class CalculatorHistoryStore {
   // ==========================================
   // 写入磁盘
   // ==========================================
-  private static persist(): void {
+  private static async persist(): Promise<void> {
 
     const pref:
     preferences.Preferences | null =
@@ -203,7 +203,7 @@ export class CalculatorHistoryStore {
         jsonData
       )
 
-      pref.flushSync()
+      await pref.flush()
 
     } catch (error) {
       console.error(

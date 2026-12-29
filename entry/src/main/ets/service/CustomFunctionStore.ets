@@ -374,7 +374,7 @@ export class CustomFunctionStore {
   // ==========================================
   // 写入磁盘
   // ==========================================
-  private static persist(): void {
+  private static async persist(): Promise<void> {
 
     const pref:
     preferences.Preferences | null =
@@ -399,7 +399,7 @@ export class CustomFunctionStore {
         jsonData
       )
 
-      pref.flushSync()
+      await pref.flush()
 
     } catch (error) {
 
